@@ -586,13 +586,12 @@ footer{ text-align:center; padding:40px; color:var(--ink-soft); font-size:.85rem
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/canvas-confetti/1.9.3/confetti.browser.min.js"></script>
 <script>
-/* ============================================================
-   Wire up config-driven content + all interactions
-============================================================ */
+
+  
 document.getElementById('herNameSpan').textContent = CONFIG.herName;
 document.querySelector('#bgMusic source').src = CONFIG.musicFile;
 
-/* ---------- floating background particles ---------- */
+
 (function initParticles(){
   const layer = document.getElementById('particles');
   const glyphs = ['💙','✨','🌸','💫','⭐'];
@@ -740,7 +739,6 @@ CONFIG.reasons.forEach(r=>{
   revealOnBuild(el);
 });
 
-/* ---------- quiz ---------- */
 const quizBox = document.getElementById('quizBox');
 let quizIndex = 0;
 function renderQuiz(){
@@ -771,7 +769,6 @@ document.getElementById('randomBtn').addEventListener('click', ()=>{
   setTimeout(()=>{ card.textContent = pick; card.style.transition='opacity .4s ease'; card.style.opacity = 1; }, 150);
 });
 
-/* ---------- secret lock ---------- */
 document.getElementById('unlockBtn').addEventListener('click', ()=>{
   document.getElementById('lockIcon').className = 'fa-solid fa-lock-open';
   document.getElementById('secretMsg').textContent = CONFIG.secretMessage;
@@ -779,7 +776,6 @@ document.getElementById('unlockBtn').addEventListener('click', ()=>{
   if(window.confetti) confetti({ particleCount: 60, spread:70, origin:{y:0.5} });
 });
 
-/* ---------- letter ---------- */
 document.getElementById('letterEnvelope').addEventListener('click', ()=>{
   const paper = document.getElementById('letterPaper');
   paper.textContent = CONFIG.finalLetter.replace('[NAME]', CONFIG.herName);
@@ -810,7 +806,7 @@ document.getElementById('letterEnvelope').addEventListener('click', ()=>{
   document.getElementById('cDays').textContent = days;
 })();
 
-/* ---------- memory cloud ---------- */
+
 const cloudWrap = document.getElementById('cloudWrap');
 CONFIG.memoryCloudWords.forEach((item, idx)=>{
   const el = document.createElement('div');
@@ -827,7 +823,6 @@ CONFIG.memoryCloudWords.forEach((item, idx)=>{
   cloudWrap.appendChild(el);
 });
 
-/* ---------- final surprise ---------- */
 document.getElementById('finalBtn').addEventListener('click', ()=>{
   const overlay = document.getElementById('finalOverlay');
   overlay.classList.add('show');
