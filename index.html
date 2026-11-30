@@ -854,6 +854,7 @@ document.getElementById('finalBtn').addEventListener('click', ()=>{
     + `<div class="final-close" id="finalClose">close</div>`;
   document.getElementById('finalClose').addEventListener('click', ()=> overlay.classList.remove('show'));
 
+  
   setTimeout(()=>{
     if(window.confetti){
       confetti({ particleCount: 160, spread: 120, origin:{y:0.5}, colors:['#f7d6e0','#c9e0f5','#e3d9f5','#ffffff'] });
